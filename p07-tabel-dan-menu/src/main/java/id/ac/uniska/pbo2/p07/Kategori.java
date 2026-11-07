@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Enum.java to edit this template
- */
 package id.ac.uniska.pbo2.p07;
 
 /**
- *
- * @author ASUS
+ * Kategori kontak. Nilai dari toString() dipakai sebagai teks di JComboBox dan tabel.
  */
 public enum Kategori {
+
     KELUARGA("Keluarga"),
     TEMAN("Teman"),
     KAMPUS("Kampus"),

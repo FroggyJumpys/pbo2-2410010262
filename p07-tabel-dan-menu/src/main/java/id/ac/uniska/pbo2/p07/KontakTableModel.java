@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package id.ac.uniska.pbo2.p07;
 
 import java.util.ArrayList;
@@ -9,8 +5,8 @@ import java.util.List;
 import javax.swing.table.AbstractTableModel;
 
 /**
- *
- * @author ASUS
+ * Menghubungkan daftar Kontak dengan JTable.
+ * JTable bertanya kepada model: berapa baris, berapa kolom, dan apa isi setiap sel.
  */
 public class KontakTableModel extends AbstractTableModel {
 
@@ -50,7 +46,7 @@ public class KontakTableModel extends AbstractTableModel {
     public void tambah(Kontak kontak) {
         daftar.add(kontak);
         int baris = daftar.size() - 1;
-        fireTableRowsInserted(baris, baris);
+        fireTableRowsInserted(baris, baris); // tampilkan baris baru
     }
 
     public void ubah(int baris, Kontak kontak) {
