@@ -1,14 +1,14 @@
-1. Huruf tidak bisa diketik dikarenakan baris code:
+1. Huruf tidak dapat diketik karena potongan kode berikut:
 if (!Character.isDigit(evt.getKeyChar()) || penuh) {
     evt.consume(); // Karakter tidak dimasukkan ke isian
 }
 
-2. Pesan kesalahan muncul ketika user keluar focus atau lost focus dari field email.
+2. Pesan kesalahan baru tampil saat pengguna memindahkan fokus keluar dari field email (lost focus).
 
-3. Karena pada code event di bagian namaField, program akan mendeteksi jikalau text field itu tidak kosong, maka akan menampilkan pesan kesalahan.
+3. Sebabnya, event pada namaField memeriksa apakah text field tersebut tidak kosong; bila terisi, pesan kesalahan akan ditampilkan.
 
-4. Field npm yang akan mendapatkan fokus karena pada kode, jika isian kosong dan kita coba daftar. ia akan memfokuskan pada field pertama.
+4. Yang mendapat fokus adalah field npm, karena kode memindahkan fokus ke isian pertama ketika tombol daftar ditekan sementara masih ada isian yang kosong.
 
-5. namaField yang terfokuskan.
+5. Field nama (namaField) yang terfokuskan.
 
-6. Data tetap ada karena program hanya akan dipanggil jika memilih opsi yes pada dialog konfirmasi.
+6. Data masih utuh karena pembersihan form hanya dijalankan bila pengguna memilih opsi Yes pada dialog konfirmasi.

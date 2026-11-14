@@ -14,6 +14,7 @@ public final class Validator {
         // Kelas utilitas
     }
 
+    /* Memeriksa isian kosong. Mengembalikan pesan kesalahan, atau null jika terisi. */
     public static String wajibDiisi(String nilai, String namaIsian) {
         if (nilai == null || nilai.isBlank()) {
             return namaIsian + " Wajib diisi!";
@@ -21,6 +22,7 @@ public final class Validator {
         return null;
     }
 
+    /* NPM wajib diisi dan harus 10 digit angka. */
     public static String npm(String npm) {
         String kosong = wajibDiisi(npm, "NPM");
         if (kosong != null) {
@@ -33,6 +35,7 @@ public final class Validator {
         return null;
     }
 
+    /* Nama wajib diisi dan minimal 3 huruf. */
     public static String nama(String nama) {
         String kosong = wajibDiisi(nama, "Nama");
         if (kosong != null) {
@@ -45,6 +48,7 @@ public final class Validator {
         return null;
     }
 
+    /* Email wajib diisi dan harus berformat nama@domain. */
     public static String email(String email) {
         String kosong = wajibDiisi(email, "Email");
         if (kosong != null) {
@@ -57,6 +61,7 @@ public final class Validator {
         return null;
     }
 
+    /* Nomor HP wajib diisi, diawali 08, panjang 10 sampai 13 digit. */
     public static String nomorHp(String hp) {
         String kosong = wajibDiisi(hp, "Nomor HP");
         if (kosong != null) {

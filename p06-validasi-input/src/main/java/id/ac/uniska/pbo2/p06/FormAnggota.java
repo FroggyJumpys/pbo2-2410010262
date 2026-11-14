@@ -4,18 +4,16 @@
  */
 package id.ac.uniska.pbo2.p06;
 
-import java.util.List;
-import java.util.ArrayList;
-import java.awt.event.ItemEvent;
-import javax.swing.JLabel;
-import javax.swing.JTextField;
-import javax.swing.JComponent;
-import javax.swing.JOptionPane;
-import com.formdev.flatlaf.FlatLightLaf;
 import com.formdev.flatlaf.FlatLaf;
+import com.formdev.flatlaf.FlatLightLaf;
 import java.awt.Color;
-
-
+import java.awt.event.ItemEvent;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.JComponent;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
 
 /**
  *
@@ -31,6 +29,7 @@ public class FormAnggota extends javax.swing.JFrame {
     public FormAnggota() {
         initComponents();
 
+        // Penyesuaian tampilan yang tidak tersedia di jendela Properties
         judulLabel.putClientProperty("FlatLaf.styleClass", "h2");
         deskripsiLabel.putClientProperty("FlatLaf.style", "foreground: $label.disabledForeground");
         dataLabel.putClientProperty("FlatLaf.styleClass", "h4");
@@ -367,6 +366,13 @@ public class FormAnggota extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
+    private void npmFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_npmFieldFocusLost
+        // TODO add your handling code here:
+        if (!npmField.getText().isBlank()) {
+            periksaNpm();
+        }
+    }//GEN-LAST:event_npmFieldFocusLost
+
     private void npmFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_npmFieldKeyTyped
         // TODO add your handling code here:
         // Pencegahan kesalahan: NPM hanya menerima angka dan paling banyak 10 digit
@@ -377,19 +383,19 @@ public class FormAnggota extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_npmFieldKeyTyped
 
-    private void npmFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_npmFieldFocusLost
-        // TODO add your handling code here:
-        if (!npmField.getText().isBlank()) {
-            periksaNpm();
-        }
-    }//GEN-LAST:event_npmFieldFocusLost
-
     private void namaFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_namaFieldFocusLost
         // TODO add your handling code here:
         if (!namaField.getText().isBlank()) {
             periksaNama();
         }
     }//GEN-LAST:event_namaFieldFocusLost
+
+    private void prodiComboItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_prodiComboItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            periksaProdi();
+        }
+    }//GEN-LAST:event_prodiComboItemStateChanged
 
     private void emailFieldFocusLost(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_emailFieldFocusLost
         // TODO add your handling code here:
@@ -404,13 +410,6 @@ public class FormAnggota extends javax.swing.JFrame {
             periksaHp();
         }
     }//GEN-LAST:event_hpFieldFocusLost
-
-    private void prodiComboItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_prodiComboItemStateChanged
-        // TODO add your handling code here:
-        if (evt.getStateChange() == ItemEvent.SELECTED) {
-            periksaProdi();
-        }
-    }//GEN-LAST:event_prodiComboItemStateChanged
 
     private void setujuCheckItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_setujuCheckItemStateChanged
         // TODO add your handling code here:
@@ -427,15 +426,19 @@ public class FormAnggota extends javax.swing.JFrame {
         daftar();
     }//GEN-LAST:event_daftarButtonActionPerformed
 
-    /* Method bantu */
+    /* Method bantu: memeriksa isian dan menandai yang salah */
+
+    /* Memeriksa isian NPM, lalu menampilkan pesan bila tidak valid. */
     private boolean periksaNpm() {
         return tandai(npmField, npmPesanLabel, Validator.npm(npmField.getText()));
     }
 
+    /* Memeriksa isian nama. */
     private boolean periksaNama() {
         return tandai(namaField, namaPesanLabel, Validator.nama(namaField.getText()));
     }
 
+    /* Program studi dianggap salah selama pilihan pertama (petunjuk) masih dipakai. */
     private boolean periksaProdi() {
         String kesalahan = null;
         if (prodiCombo.getSelectedIndex() == 0) {
@@ -444,20 +447,24 @@ public class FormAnggota extends javax.swing.JFrame {
         return tandai(prodiCombo, prodiPesanLabel, kesalahan);
     }
 
+    /* Memeriksa isian email. */
     private boolean periksaEmail() {
         return tandai(emailField, emailPesanLabel, Validator.email(emailField.getText()));
     }
 
+    /* Memeriksa isian nomor HP. */
     private boolean periksaHp() {
         return tandai(hpField, hpPesanLabel, Validator.nomorHp(hpField.getText()));
     }
 
+    /* Menandai isian (garis merah) dan menampilkan pesan kesalahan di bawahnya. */
     private boolean tandai(JComponent isian, JLabel pesan, String kesalahan) {
         isian.putClientProperty("JComponent.outline", (kesalahan == null) ? null : "error");
         pesan.setText((kesalahan == null) ? " " : kesalahan);
         return kesalahan == null;
     }
 
+    /* Memeriksa semua isian; pendaftaran hanya lanjut bila tidak ada yang salah. */
     private void daftar() {
         // Semua isian diperiksa
         List<JComponent> salah = new ArrayList<>();
@@ -493,6 +500,7 @@ public class FormAnggota extends javax.swing.JFrame {
         kosongkan();
     }
 
+    /* Membaca pilihan jenis anggota yang sedang aktif. */
     private String jenisAnggota() {
         if (dosenRadio.isSelected()) {
             return "Dosen";
@@ -503,6 +511,7 @@ public class FormAnggota extends javax.swing.JFrame {
         return "Mahasiswa";
     }
 
+    /* Membatalkan pengisian; konfirmasi dulu bila form sudah terisi. */
     private void batal() {
         // Aksi yang menghapus data meminta konfirmasi terlebih dahulu
         if (adaIsian()) {
@@ -516,12 +525,14 @@ public class FormAnggota extends javax.swing.JFrame {
         kosongkan();
     }
 
+    /* Memeriksa apakah ada isian yang sudah terisi. */
     private boolean adaIsian() {
         return !npmField.getText().isBlank() || !namaField.getText().isBlank()
-            || !emailField.getText().isBlank() || !hpField.getText().isBlank()
-            || !alamatArea.getText().isBlank();
+                || !emailField.getText().isBlank() || !hpField.getText().isBlank()
+                || !alamatArea.getText().isBlank();
     }
 
+    /* Mengosongkan form setelah pendaftaran berhasil atau setelah dibatalkan. */
     private void kosongkan() {
         for (JTextField isian : List.of(npmField, namaField, emailField, hpField)) {
             isian.setText("");
@@ -540,6 +551,7 @@ public class FormAnggota extends javax.swing.JFrame {
         npmField.requestFocusInWindow();
     }
 
+    /* Warna merah yang menyesuaikan tema terang atau gelap. */
     static Color warnaKesalahan() {
         return FlatLaf.isLafDark() ? new Color(0xFF8A80) : new Color(0xC62828);
     }
@@ -547,7 +559,7 @@ public class FormAnggota extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         FlatLightLaf.setup();
 
         /* Create and display the form */

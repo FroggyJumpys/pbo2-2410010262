@@ -12,6 +12,7 @@ public class UjiValidator {
 
     private static int gagal = 0;
 
+    /* Mencatat satu hasil pemeriksaan; bila tidak sesuai harapan, penghitung gagal bertambah. */
     private static void cek(String nama, String hasil, boolean harusValid) {
         boolean valid = (hasil == null);
         if (valid != harusValid) {
@@ -22,6 +23,7 @@ public class UjiValidator {
     }
 
     public static void main(String[] args) {
+        // Setiap aturan diuji dengan data yang salah dan data yang benar
         cek("NPM kosong", Validator.npm(""), false);
         cek("NPM 5 digit", Validator.npm("12345"), false);
         cek("NPM berisi huruf", Validator.npm("2410010lab"), false);
