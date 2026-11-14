@@ -3,8 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package id.ac.uniska.pbo2.p05;
-import java.awt.event.ItemEvent;
+
 import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.event.ItemEvent;
 
 /**
  *
@@ -23,6 +24,9 @@ public class KonversiSuhu extends javax.swing.JFrame {
         celsiusField.putClientProperty("JTextField.placeholderText", "Contoh: 36.5");
         hasilLabel.putClientProperty("FlatLaf.styleClass", "h3");
         pack();
+        
+        setMinimumSize(getSize());
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -65,7 +69,7 @@ public class KonversiSuhu extends javax.swing.JFrame {
         isiPanel.add(celsiusField);
 
         satuanLabel.setLabelFor(satuanCombo);
-        satuanLabel.setText("Satuann");
+        satuanLabel.setText("Satuan");
         isiPanel.add(satuanLabel);
 
         satuanCombo.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Fahrenheit", "Kelvin", "Reamur" }));
@@ -87,6 +91,11 @@ public class KonversiSuhu extends javax.swing.JFrame {
         konversi();
     }//GEN-LAST:event_celsiusFieldActionPerformed
 
+    private void celsiusFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_celsiusFieldKeyPressed
+        // Eksperimen
+        //        konversi();
+    }//GEN-LAST:event_celsiusFieldKeyPressed
+
     private void celsiusFieldKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_celsiusFieldKeyReleased
         // Hasil diperbarui setial tombol keyboard dilepas
         konversi();
@@ -104,11 +113,7 @@ public class KonversiSuhu extends javax.swing.JFrame {
         konversi();
     }//GEN-LAST:event_konversiButtonActionPerformed
 
-    private void celsiusFieldKeyPressed(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_celsiusFieldKeyPressed
-        // Eksperimen
-        //        konversi();
-    }//GEN-LAST:event_celsiusFieldKeyPressed
-
+    /* Membaca isian Celsius lalu menampilkan hasil konversi sesuai satuan. */
     private void konversi() {
         String teks = celsiusField.getText().trim().replace(",", ".");
         if (teks.isEmpty()) {
@@ -131,7 +136,7 @@ public class KonversiSuhu extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         /* Setup FlatLaf */
         FlatLightLaf.setup();
 

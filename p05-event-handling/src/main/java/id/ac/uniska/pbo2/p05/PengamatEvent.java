@@ -3,8 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package id.ac.uniska.pbo2.p05;
-import java.awt.event.ItemEvent;
+
 import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.event.ItemEvent;
 
 /**
  *
@@ -14,13 +15,17 @@ public class PengamatEvent extends javax.swing.JFrame {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(PengamatEvent.class.getName());
 
-    private int nomor = 1;
+    private int nomor = 1; // Nomor urut baris catatan
+
     /**
      * Creates new form PengamatEvent
      */
     public PengamatEvent() {
         initComponents();
         logArea.putClientProperty("FlatLaf.styleClass", "monospaced");
+        
+        setMinimumSize(getSize());
+        setLocationRelativeTo(null);
     }
 
     /**
@@ -135,11 +140,6 @@ public class PengamatEvent extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_waktuComboItemStateChanged
 
-    private void isianFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_isianFieldKeyTyped
-        // TODO add your handling code here:
-        catat("KeyEvent", "mengetik huruf " + evt.getKeyChar());
-    }//GEN-LAST:event_isianFieldKeyTyped
-
     private void isianFieldFocusGained(java.awt.event.FocusEvent evt) {//GEN-FIRST:event_isianFieldFocusGained
         // TODO add your handling code here:
         catat("FocusEvent", "isian mendapat fokus");
@@ -150,6 +150,12 @@ public class PengamatEvent extends javax.swing.JFrame {
         catat("FokusEvent", "isian kehilangan fokus");
     }//GEN-LAST:event_isianFieldFocusLost
 
+    private void isianFieldKeyTyped(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_isianFieldKeyTyped
+        // TODO add your handling code here:
+        catat("KeyEvent", "mengetik huruf " + evt.getKeyChar());
+    }//GEN-LAST:event_isianFieldKeyTyped
+
+    /* Menulis satu baris catatan event ke area log, lengkap dengan nomor urut. */
     private void catat(String jenis, String keterangan) {
         logArea.append(String.format("%02d %-12s %s%n", nomor++, jenis, keterangan));
         logArea.setCaretPosition(logArea.getDocument().getLength());
@@ -158,7 +164,7 @@ public class PengamatEvent extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         /* FlatLaf Setup */
         FlatLightLaf.setup();
 

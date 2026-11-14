@@ -3,8 +3,9 @@
  * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
  */
 package id.ac.uniska.pbo2.p05;
-import java.awt.event.ActionEvent;
+
 import com.formdev.flatlaf.FlatLightLaf;
+import java.awt.event.ActionEvent;
 
 /**
  *
@@ -29,6 +30,9 @@ public class KalkulatorSederhana extends javax.swing.JFrame {
 
         // Cara 3. Method reference: langsung menunjuk method hapus yang sudah ada
         hapusButton.addActionListener(this::hapus);
+        
+        setMinimumSize(getSize());
+        setLocationRelativeTo(null);
 
         pack();
     }
@@ -114,21 +118,22 @@ public class KalkulatorSederhana extends javax.swing.JFrame {
         hitung('-');
     }//GEN-LAST:event_kurangButtonActionPerformed
 
-    private void bagiButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bagiButtonActionPerformed
-        // TODO add your handling code here:
-        hitung('/');
-    }//GEN-LAST:event_bagiButtonActionPerformed
-
     private void kaliButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_kaliButtonActionPerformed
         // Eksperimen
         // System.out.println("Kali");
     }//GEN-LAST:event_kaliButtonActionPerformed
+
+    private void bagiButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_bagiButtonActionPerformed
+        // TODO add your handling code here:
+        hitung('/');
+    }//GEN-LAST:event_bagiButtonActionPerformed
 
     private void modulusButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_modulusButtonActionPerformed
         // TODO add your handling code here:
         hitung('%');
     }//GEN-LAST:event_modulusButtonActionPerformed
 
+    /* Menghitung sesuai operator yang dipilih, lalu menampilkan hasilnya. */
     private void hitung(char operator) {
         try {
             double a = Double.parseDouble(angka1Field.getText().trim());
@@ -144,12 +149,14 @@ public class KalkulatorSederhana extends javax.swing.JFrame {
                 case '%' -> a % b;
                 default -> a / b;
             };
-            hasilLabel.setText("Hasil: " + rapikan(a) + " " + operator + " " + rapikan(b) + " = " + rapikan(hasil));
+            hasilLabel.setText("Hasil: " + rapikan(a) + " " + operator + " "
+                    + rapikan(b) + " = " + rapikan(hasil));
         } catch (NumberFormatException ex) {
             hasilLabel.setText("Isi kedua angka dengan benas");
         }
     }
 
+    /* Mengosongkan kedua isian dan mengembalikan fokus ke isian pertama. */
     private void hapus(ActionEvent e) {
         angka1Field.setText("");
         angka2Field.setText("");
@@ -159,16 +166,16 @@ public class KalkulatorSederhana extends javax.swing.JFrame {
 
     /* Menampilkan bilangan bulat tanpa ".0", misalnya 12.0 menjadi 12. */
     private static String rapikan(double nilai) {
-       if (nilai == Math.rint(nilai)) {
-           return String.valueOf((long) nilai);
-       }
-       return String.valueOf(nilai);
+        if (nilai == Math.rint(nilai)) {
+            return String.valueOf((long) nilai);
+        }
+        return String.valueOf(nilai);
     }
 
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         /* Setup FlatLaf*/
         FlatLightLaf.setup();
 

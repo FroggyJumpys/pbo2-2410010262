@@ -1,10 +1,10 @@
-1. Dua kali. Selain fungsi dipanggil secara berulang, hal ini kadang membuat perangkat memakai daya lebih besar sehingga menjadi boros.
-2. Perubahan yang dilakukan adalah sebagai berikut:
-  -> Pada tab design:
-    Jumlah kolom GridLayout pada panel operator diubah menjadi 5.
-    Ditambahkan sebuah tombol bernama modulusButton.
-    Ditambahkan event ActionPerformed pada tombol tersebut.
-  -> Pada tab source:
-    Ditambahkan proses perhitungan modulus di dalam fungsi hitung.
-    Fungsi hitung dipanggil di dalam event modulusTombol.
-3. Hal ini disebabkan oleh adanya perintah angka1Field.requestFocusInWindow();, yang membuat kursor berpindah ke field pertama setiap kali tombol hapus diklik.
+1. Hasilnya dua kali. Fungsinya memang dipanggil berulang, dan pemanggilan ganda semacam ini bisa membuat perangkat bekerja lebih berat sehingga pemakaian daya ikut lebih boros.
+2. Langkah perubahan yang saya lakukan:
+  -> Di tab Design:
+    GridLayout pada panel operator diatur menjadi 5 kolom.
+    Saya menambahkan satu tombol baru dengan nama modulusButton.
+    Tombol tersebut kemudian diberi event ActionPerformed.
+  -> Di tab Source:
+    Perhitungan modulus saya sisipkan ke dalam fungsi hitung.
+    Fungsi hitung itu lalu dipanggil dari event tombol modulus.
+3. Penyebabnya adalah baris perintah angka1Field.requestFocusInWindow();, yang membuat kursor otomatis pindah ke field pertama setiap kali tombol hapus ditekan.
