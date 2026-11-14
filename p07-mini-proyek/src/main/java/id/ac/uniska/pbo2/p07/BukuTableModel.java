@@ -46,21 +46,25 @@ public class BukuTableModel extends AbstractTableModel {
         };
     }
 
+    /* Buku pada nomor baris model tertentu. */
     public Buku get(int baris) {
         return daftar.get(baris);
     }
 
+    /* Menambah satu buku ke akhir daftar. */
     public void tambah(Buku buku) {
         daftar.add(buku);
         int baris = daftar.size() - 1;
         fireTableRowsInserted(baris, baris); // tampilkan baris baru
     }
 
+    /* Mengganti buku pada baris tertentu. */
     public void ubah(int baris, Buku buku) {
         daftar.set(baris, buku);
         fireTableRowsUpdated(baris, baris);
     }
 
+    /* Menghapus buku pada baris tertentu. */
     public void hapus(int baris) {
         daftar.remove(baris);
         fireTableRowsDeleted(baris, baris);
@@ -77,6 +81,7 @@ public class BukuTableModel extends AbstractTableModel {
         return jumlah;
     }
 
+    /* Memeriksa apakah kode sudah dipakai baris lain; baris yang sedang diubah diabaikan. */
     public boolean kodeDipakai(String kode, int barisDiabaikan) {
         for (int i = 0; i < getRowCount(); i++) {
             if (i == barisDiabaikan) {

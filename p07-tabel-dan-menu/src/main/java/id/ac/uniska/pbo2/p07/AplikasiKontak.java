@@ -240,6 +240,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
                 JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_tentangItemActionPerformed
 
+    /* Mengisi tabel dengan beberapa contoh kontak saat aplikasi dibuka. */
     private void isiContoh() {
         model.tambah(new Kontak("Siti Rahmah", "081234567890", "siti@contoh.com",
                 Kategori.KAMPUS));
@@ -253,6 +254,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
                 Kategori.KERJA));
     }
 
+    /* Menyaring tabel sesuai kata kunci di kolom pencarian. */
     private void saring() {
         String kata = cariField.getText().trim();
         if (kata.isEmpty()) {
@@ -276,6 +278,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
         return kontakTable.convertRowIndexToModel(barisTampilan);
     }
 
+    /* Menambah kontak baru dari dialog. */
     private void tambah() {
         Kontak baru = new DialogKontak(this, "Tambah Kontak", null).tampilkan();
         if (baru != null) {
@@ -284,6 +287,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
         }
     }
 
+    /* Mengubah kontak terpilih dari dialog. */
     private void ubah() {
         int baris = barisTerpilih();
         if (baris < 0) {
@@ -295,6 +299,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
         }
     }
 
+    /* Menghapus kontak terpilih setelah dikonfirmasi. */
     private void hapus() {
         int baris = barisTerpilih();
         if (baris < 0) {
@@ -309,6 +314,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
         }
     }
 
+    /* Tombol dan menu Ubah/Hapus hanya aktif jika ada baris terpilih. */
     private void perbaruiTombol() {
         boolean adaPilihan = kontakTable.getSelectedRow() >= 0;
         ubahButton.setEnabled(adaPilihan);
@@ -317,6 +323,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
         hapusItem.setEnabled(adaPilihan);
     }
 
+    /* Menampilkan jumlah baris yang tampil dibandingkan jumlah seluruh kontak. */
     private void perbaruiStatus() {
         statusLabel.setText("Menampilkan " + kontakTable.getRowCount()
                 + " dari " + model.getRowCount() + " kontak");
@@ -325,7 +332,7 @@ public class AplikasiKontak extends javax.swing.JFrame {
     /**
      * @param args the command line arguments
      */
-    public static void main(String args[]) {
+    public static void main(String[] args) {
         FlatLightLaf.setup();
         java.awt.EventQueue.invokeLater(() -> new AplikasiKontak().setVisible(true));
     }

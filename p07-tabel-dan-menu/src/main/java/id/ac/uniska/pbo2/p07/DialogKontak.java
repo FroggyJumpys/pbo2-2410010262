@@ -2,7 +2,6 @@ package id.ac.uniska.pbo2.p07;
 
 import com.formdev.flatlaf.FlatLaf;
 import java.awt.Color;
-import java.awt.Frame;
 import javax.swing.DefaultComboBoxModel;
 
 /** Dialog tambah atau ubah kontak sesuai Modul Praktikum PBO 2 Pertemuan 7. */
@@ -125,6 +124,7 @@ public class DialogKontak extends javax.swing.JDialog {
         simpan();
     }//GEN-LAST:event_simpanButtonActionPerformed
 
+    /* Memeriksa isian, lalu menyimpan hasilnya ke field hasil. */
     private void simpan() {
         String nama = namaField.getText().trim();
         String telepon = teleponField.getText().trim();

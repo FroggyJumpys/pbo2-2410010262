@@ -2,37 +2,50 @@ package id.ac.uniska.pbo2.p07;
 
 import com.formdev.flatlaf.FlatLightLaf;
 import java.util.regex.Pattern;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JOptionPane;
+import javax.swing.ListSelectionModel;
+import javax.swing.RowFilter;
+import javax.swing.SwingUtilities;
 import javax.swing.table.TableRowSorter;
 
+/**
+ * Jendela utama katalog buku: tabel, menu, pencarian, dan dialog tambah atau ubah.
+ */
 public class KatalogBuku extends javax.swing.JFrame {
 
+    // Dibuat sebelum initComponents() karena dipakai sebagai model JTable
     private final BukuTableModel model = new BukuTableModel();
     private final TableRowSorter<BukuTableModel> sorter = new TableRowSorter<>(model);
 
+    /**
+     * Membuat form baru.
+     */
     public KatalogBuku() {
         initComponents();
+
+        // Penyesuaian tampilan yang tidak tersedia di jendela Properties
         setTitle("Katalog Buku Perpustakaan");
         atasPanel.setBorder(BorderFactory.createEmptyBorder(12, 4, 8, 12));
         tabelPanel.setBorder(BorderFactory.createEmptyBorder(0, 12, 0, 12));
         statusLabel.setBorder(BorderFactory.createEmptyBorder(6, 12, 8, 12));
         cariField.putClientProperty("JTextField.placeholderText", "Cari kode, judul, penulis");
-        bukuTable.setRowSorter(sorter);
+        bukuTable.setRowSorter(sorter); // klik judul kolom untuk mengurutkan
         sorter.setSortsOnUpdates(true);
         bukuTable.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         bukuTable.setRowHeight(28);
+
+        // Status dan tombol diperbarui setiap kali pilihan, urutan, atau data berubah
         bukuTable.getSelectionModel().addListSelectionListener(e -> perbaruiTombol());
-        sorter.addRowSorterListener(
-                e -> {
-                    perbaruiStatus();
-                    perbaruiTombol();
-                });
-        model.addTableModelListener(
-                e -> SwingUtilities.invokeLater(
-                        () -> {
-                            perbaruiStatus();
-                            perbaruiTombol();
-                        }));
+        sorter.addRowSorterListener(e -> {
+            perbaruiStatus();
+            perbaruiTombol();
+        });
+        model.addTableModelListener(e -> SwingUtilities.invokeLater(() -> {
+            perbaruiStatus();
+            perbaruiTombol();
+        }));
+
         isiContoh();
         perbaruiTombol();
         perbaruiStatus();
@@ -188,61 +201,53 @@ public class KatalogBuku extends javax.swing.JFrame {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void tambahButtonActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void tambahButtonActionPerformed(java.awt.event.ActionEvent evt) {
         tambah();
     }
 
-    private void ubahButtonActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void ubahButtonActionPerformed(java.awt.event.ActionEvent evt) {
         ubah();
     }
 
-    private void hapusButtonActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void hapusButtonActionPerformed(java.awt.event.ActionEvent evt) {
         hapus();
     }
 
-    private void cariFieldKeyReleased(
-            java.awt.event.KeyEvent evt) {
+    private void cariFieldKeyReleased(java.awt.event.KeyEvent evt) {
+        // Isi tabel disaring setiap tombol keyboard dilepas
         saring();
     }
 
-    private void bukuTableMouseClicked(
-            java.awt.event.MouseEvent evt) {
-        if (evt.getClickCount() == 2 && bukuTable.getSelectedRow() >= 0)
+    private void bukuTableMouseClicked(java.awt.event.MouseEvent evt) {
+        // Klik dua kali pada baris untuk mengubah buku
+        if (evt.getClickCount() == 2 && bukuTable.getSelectedRow() >= 0) {
             ubah();
+        }
     }
 
-    private void keluarItemActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void keluarItemActionPerformed(java.awt.event.ActionEvent evt) {
         dispose();
     }
 
-    private void tambahItemActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void tambahItemActionPerformed(java.awt.event.ActionEvent evt) {
         tambah();
     }
 
-    private void ubahItemActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void ubahItemActionPerformed(java.awt.event.ActionEvent evt) {
         ubah();
     }
 
-    private void hapusItemActionPerformed(
-            java.awt.event.ActionEvent evt) {
+    private void hapusItemActionPerformed(java.awt.event.ActionEvent evt) {
         hapus();
     }
 
-    private void tentangItemActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tentangItemActionPerformed
-        JOptionPane.showMessageDialog(
-                this,
-                "Proyek Mini Katalog Buku\nMuhammad Putra Ramadhan - 2410010262",
-                "Tentang",
+    private void tentangItemActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_tentangItemActionPerformed
+        JOptionPane.showMessageDialog(this,
+                "Proyek Mini Katalog Buku\nMuhammad Putra Ramadhan - 2410010262", "Tentang",
                 JOptionPane.INFORMATION_MESSAGE);
     }//GEN-LAST:event_tentangItemActionPerformed
 
+    /* Mengisi tabel dengan beberapa contoh buku saat aplikasi dibuka. */
     private void isiContoh() {
         model.tambah(new Buku("BK-101", "Negeri 5 Menara", "Ahmad Fuadi", 2009,
                 StatusBuku.TERSEDIA));
@@ -258,19 +263,26 @@ public class KatalogBuku extends javax.swing.JFrame {
                 StatusBuku.TERSEDIA));
     }
 
+    /* Menyaring tabel sesuai kata kunci di kolom pencarian. */
     private void saring() {
         String kata = cariField.getText().trim();
-        sorter.setRowFilter(
-                kata.isEmpty() ? null : RowFilter.regexFilter("(?i)" + Pattern.quote(kata), 0, 1, 2));
+        if (kata.isEmpty()) {
+            sorter.setRowFilter(null);
+        } else {
+            // (?i): huruf besar dan kecil dianggap sama; 0, 1, 2: kolom yang dicari
+            sorter.setRowFilter(RowFilter.regexFilter("(?i)" + Pattern.quote(kata), 0, 1, 2));
+        }
         perbaruiStatus();
         perbaruiTombol();
     }
 
+    /* Mengubah nomor baris tampilan menjadi nomor baris model, karena tabel dapat diurutkan. */
     private int barisTerpilih() {
         int baris = bukuTable.getSelectedRow();
         return baris < 0 ? -1 : bukuTable.convertRowIndexToModel(baris);
     }
 
+    /* Menambah buku baru; kode yang sudah dipakai ditolak. */
     private void tambah() {
         Buku data = new DialogBuku(this, "Tambah Buku", null).tampilkan();
         if (data != null) {
@@ -284,6 +296,7 @@ public class KatalogBuku extends javax.swing.JFrame {
         }
     }
 
+    /* Mengubah buku terpilih; kode milik baris lain tetap ditolak. */
     private void ubah() {
         int baris = barisTerpilih();
         if (baris < 0) {
@@ -301,6 +314,7 @@ public class KatalogBuku extends javax.swing.JFrame {
         }
     }
 
+    /* Menghapus buku terpilih setelah dikonfirmasi. */
     private void hapus() {
         int baris = barisTerpilih();
         if (baris < 0) {
@@ -319,6 +333,7 @@ public class KatalogBuku extends javax.swing.JFrame {
         }
     }
 
+    /* Tombol dan menu Ubah/Hapus hanya aktif jika ada baris terpilih. */
     private void perbaruiTombol() {
         boolean ada = bukuTable.getSelectedRow() >= 0;
         ubahButton.setEnabled(ada);
@@ -327,16 +342,11 @@ public class KatalogBuku extends javax.swing.JFrame {
         hapusItem.setEnabled(ada);
     }
 
+    /* Menampilkan jumlah baris yang tampil, total buku, dan jumlah yang tersedia. */
     private void perbaruiStatus() {
-        statusLabel.setText(
-                "Menampilkan "
-                + bukuTable.getRowCount()
-                + " dari "
-                + model.getRowCount()
-                + " buku"
-                + " | Tersedia: "
-                + model.jumlahTersedia()
-                + " buku (seluruh katalog)");
+        statusLabel.setText("Menampilkan " + bukuTable.getRowCount()
+                + " dari " + model.getRowCount() + " buku"
+                + " | Tersedia: " + model.jumlahTersedia() + " buku (seluruh katalog)");
     }
 
     public static void main(String[] args) {

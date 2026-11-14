@@ -39,21 +39,25 @@ public class KontakTableModel extends AbstractTableModel {
         };
     }
 
+    /* Kontak pada nomor baris model tertentu. */
     public Kontak get(int baris) {
         return daftar.get(baris);
     }
 
+    /* Menambah satu kontak ke akhir daftar. */
     public void tambah(Kontak kontak) {
         daftar.add(kontak);
         int baris = daftar.size() - 1;
         fireTableRowsInserted(baris, baris); // tampilkan baris baru
     }
 
+    /* Mengganti kontak pada baris tertentu. */
     public void ubah(int baris, Kontak kontak) {
         daftar.set(baris, kontak);
         fireTableRowsUpdated(baris, baris);
     }
 
+    /* Menghapus kontak pada baris tertentu. */
     public void hapus(int baris) {
         daftar.remove(baris);
         fireTableRowsDeleted(baris, baris);

@@ -2,19 +2,33 @@ package id.ac.uniska.pbo2.p07;
 
 import com.formdev.flatlaf.FlatLaf;
 import java.awt.Color;
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.JTextField;
 
+/**
+ * Dialog tambah atau ubah data buku.
+ * Mengembalikan buku hasil isian, atau null bila pengguna membatalkan.
+ */
 public class DialogBuku extends javax.swing.JDialog {
 
-    private Buku hasil;
+    private Buku hasil; // Tetap null jika pengguna membatalkan
 
+    /**
+     * Membuat dialog tambah atau ubah buku.
+     * @param pemilik jendela utama yang dikunci selama dialog terbuka
+     * @param judul judul dialog, misalnya Tambah Buku
+     * @param awal buku yang akan diubah, atau null untuk buku baru
+     */
     public DialogBuku(java.awt.Frame pemilik, String judul, Buku awal) {
         super(pemilik, judul, true);
         initComponents();
+
+        // Penyesuaian tampilan yang tidak tersedia di jendela Properties
         formPanel.setBorder(BorderFactory.createEmptyBorder(16, 16, 8, 16));
         bawahPanel.setBorder(BorderFactory.createEmptyBorder(0, 16, 16, 16));
         pesanLabel.setForeground(FlatLaf.isLafDark() ? new Color(0xFF8A80) : new Color(0xC62828));
         pesanLabel.setPreferredSize(new java.awt.Dimension(450, 24));
+
         if (awal != null) {
             kodeField.setText(awal.kode());
             judulField.setText(awal.judul());
@@ -22,6 +36,7 @@ public class DialogBuku extends javax.swing.JDialog {
             tahunField.setText(String.valueOf(awal.tahunTerbit()));
             statusCombo.setSelectedItem(awal.status());
         }
+
         getRootPane().setDefaultButton(simpanButton);
         pack();
         setLocationRelativeTo(pemilik);
@@ -133,23 +148,24 @@ public class DialogBuku extends javax.swing.JDialog {
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
-    private void batalButtonActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event-batalButtonActionPerformed
+    private void batalButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event-batalButtonActionPerformed
         dispose();
     }//GEN-LAST:event-batalButtonActionPerformed
 
-    private void simpanButtonActionPerformed(
-            java.awt.event.ActionEvent evt) {//GEN-FIRST:event-simpanButtonActionPerformed
+    private void simpanButtonActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event-simpanButtonActionPerformed
         simpan();
     }//GEN-LAST:event-simpanButtonActionPerformed
 
+    /* Menampilkan pesan kesalahan dan memindahkan fokus ke isian yang salah. */
     private void tolak(String pesan, JTextField isian) {
         pesanLabel.setText(pesan);
         isian.requestFocusInWindow();
     }
 
+    /* Memeriksa isian, lalu menyimpan hasilnya ke field hasil. */
     private void simpan() {
-        String kode = kodeField.getText().trim(), judul = judulField.getText().trim();
+        String kode = kodeField.getText().trim();
+        String judul = judulField.getText().trim();
         if (kode.isEmpty()) {
             tolak("Kode wajib diisi", kodeField);
             return;
@@ -158,6 +174,7 @@ public class DialogBuku extends javax.swing.JDialog {
             tolak("Judul wajib diisi", judulField);
             return;
         }
+
         int tahun;
         try {
             tahun = Integer.parseInt(tahunField.getText().trim());
@@ -170,16 +187,17 @@ public class DialogBuku extends javax.swing.JDialog {
             tolak("Tahun terbit harus 1900 sampai " + sekarang, tahunField);
             return;
         }
-        hasil =
-                new Buku(
-                        kode,
-                        judul,
-                        penulisField.getText().trim(),
-                        tahun,
-                        (StatusBuku) statusCombo.getSelectedItem());
+
+        hasil = new Buku(
+                kode,
+                judul,
+                penulisField.getText().trim(),
+                tahun,
+                (StatusBuku) statusCombo.getSelectedItem());
         dispose();
     }
 
+    /* Menampilkan dialog dan menunggu sampai ditutup. Mengembalikan null jika dibatalkan. */
     public Buku tampilkan() {
         setVisible(true);
         return hasil;
