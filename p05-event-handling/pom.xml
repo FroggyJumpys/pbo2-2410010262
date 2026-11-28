@@ -8,7 +8,7 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <exec.mainClass>id.ac.uniska.pbo2.p05.KalkulatorSederhana</exec.mainClass>
+        <exec.mainClass>id.ac.uniska.pbo2.p05.PengamatEvent</exec.mainClass>
     </properties>
     <dependencies>
         <dependency>
