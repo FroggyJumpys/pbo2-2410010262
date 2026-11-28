@@ -1,4 +1,4 @@
 Eksperimen Modul 4 Praktikum 4
-1. TIdak terjadi apa apa.
-2. Isian form melekat pada center dari windows, sedangkan jika seperti semula, maka isian form akan menyesuaikan.
-3. Bagian alamat text area.
+1. Jika mengisi namaField sampai penuh, perubahan yang terjadi dengan weight x 0,0 adalah isian akan terpotong dengan tanda diujung "..."
+2. isiPanel menjadi hilang, walaupun ditinggikan window, panel tetap hilang.
+3. Mengecilkan window dari berbagai arah, tetap isian yang rusak terlebih dahulu adalah pada bagian alamat.

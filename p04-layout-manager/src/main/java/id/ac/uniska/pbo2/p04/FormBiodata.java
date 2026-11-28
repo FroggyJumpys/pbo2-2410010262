@@ -28,7 +28,7 @@ public class FormBiodata extends javax.swing.JFrame {
         getRootPane().setDefaultButton(simpanButton);
 
         pack();
-        setMinimumSize(getSize());
+//        setMinimumSize(getSize());
         setLocationRelativeTo(null);
     }
 
@@ -51,7 +51,7 @@ public class FormBiodata extends javax.swing.JFrame {
         isiPanel = new javax.swing.JPanel();
         formPanel = new javax.swing.JPanel();
         dataDiriLabel = new javax.swing.JLabel();
-        namaLengkapLabel = new javax.swing.JLabel();
+        namaLabel = new javax.swing.JLabel();
         npmLabel = new javax.swing.JLabel();
         prodiLabel = new javax.swing.JLabel();
         semesterLabel = new javax.swing.JLabel();
@@ -59,7 +59,7 @@ public class FormBiodata extends javax.swing.JFrame {
         emailLabel = new javax.swing.JLabel();
         hpLabel = new javax.swing.JLabel();
         alamatLabel = new javax.swing.JLabel();
-        namaLengkapField = new javax.swing.JTextField();
+        namaField = new javax.swing.JTextField();
         npmField = new javax.swing.JTextField();
         emailField = new javax.swing.JTextField();
         hpField = new javax.swing.JTextField();
@@ -106,13 +106,13 @@ public class FormBiodata extends javax.swing.JFrame {
         gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 0);
         formPanel.add(dataDiriLabel, gridBagConstraints);
 
-        namaLengkapLabel.setText("Nama Lengkap");
+        namaLabel.setText("Nama Lengkap");
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 0;
         gridBagConstraints.gridy = 3;
         gridBagConstraints.anchor = java.awt.GridBagConstraints.WEST;
         gridBagConstraints.insets = new java.awt.Insets(6, 0, 6, 12);
-        formPanel.add(namaLengkapLabel, gridBagConstraints);
+        formPanel.add(namaLabel, gridBagConstraints);
 
         npmLabel.setText("NPM");
         gridBagConstraints = new java.awt.GridBagConstraints();
@@ -175,7 +175,7 @@ public class FormBiodata extends javax.swing.JFrame {
         gridBagConstraints.fill = java.awt.GridBagConstraints.HORIZONTAL;
         gridBagConstraints.weightx = 1.0;
         gridBagConstraints.insets = new java.awt.Insets(4, 0, 4, 0);
-        formPanel.add(namaLengkapField, gridBagConstraints);
+        formPanel.add(namaField, gridBagConstraints);
         gridBagConstraints = new java.awt.GridBagConstraints();
         gridBagConstraints.gridx = 1;
         gridBagConstraints.gridy = 4;
@@ -258,8 +258,8 @@ public class FormBiodata extends javax.swing.JFrame {
     private javax.swing.JLabel judulLabel;
     private javax.swing.JLabel keteranganLabel;
     private javax.swing.JLabel kontakLabel;
-    private javax.swing.JTextField namaLengkapField;
-    private javax.swing.JLabel namaLengkapLabel;
+    private javax.swing.JTextField namaField;
+    private javax.swing.JLabel namaLabel;
     private javax.swing.JTextField npmField;
     private javax.swing.JLabel npmLabel;
     private javax.swing.JComboBox<String> prodiCombo;

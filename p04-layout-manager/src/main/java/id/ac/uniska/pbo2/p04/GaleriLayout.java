@@ -59,9 +59,13 @@ public class GaleriLayout extends javax.swing.JFrame {
         sembilanButton = new javax.swing.JButton();
         boxPanel = new javax.swing.JPanel();
         dashboardTombol = new javax.swing.JButton();
+        filler1 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 27));
         dtMahasiswaTombol = new javax.swing.JButton();
+        filler5 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 27));
         dtMataKuliahTombol = new javax.swing.JButton();
+        filler6 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 27));
         laporanTombol = new javax.swing.JButton();
+        filler7 = new javax.swing.Box.Filler(new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 0), new java.awt.Dimension(0, 27));
         gabunganPanel = new javax.swing.JPanel();
         catatanJudulLabel = new javax.swing.JLabel();
         hariPanel = new javax.swing.JPanel();
@@ -104,7 +108,7 @@ public class GaleriLayout extends javax.swing.JFrame {
         layoutTab.addTab("BorderLayout", borderPanel);
 
         flowPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        flowPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 8, 8));
+        flowPanel.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 8, 8));
 
         baruTombol.setText("Baru");
         flowPanel.add(baruTombol);
@@ -130,7 +134,7 @@ public class GaleriLayout extends javax.swing.JFrame {
         layoutTab.addTab("FlowLayout", flowPanel);
 
         gridPanel.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 12, 12, 12));
-        gridPanel.setLayout(new java.awt.GridLayout(0, 3, 8, 8));
+        gridPanel.setLayout(new java.awt.GridLayout(0, 2, 8, 8));
 
         satuTombol.setText("1");
         gridPanel.add(satuTombol);
@@ -167,18 +171,22 @@ public class GaleriLayout extends javax.swing.JFrame {
         dashboardTombol.setText("Dashboard");
         dashboardTombol.setMaximumSize(new java.awt.Dimension(32767, 27));
         boxPanel.add(dashboardTombol);
+        boxPanel.add(filler1);
 
         dtMahasiswaTombol.setText("Data Mahasiswa");
         dtMahasiswaTombol.setMaximumSize(new java.awt.Dimension(32767, 27));
         boxPanel.add(dtMahasiswaTombol);
+        boxPanel.add(filler5);
 
         dtMataKuliahTombol.setText("Data Mata Kuliah");
         dtMataKuliahTombol.setMaximumSize(new java.awt.Dimension(32767, 27));
         boxPanel.add(dtMataKuliahTombol);
+        boxPanel.add(filler6);
 
         laporanTombol.setText("Laporan");
         laporanTombol.setMaximumSize(new java.awt.Dimension(32767, 27));
         boxPanel.add(laporanTombol);
+        boxPanel.add(filler7);
 
         layoutTab.addTab("BoxPanel", boxPanel);
 
@@ -285,6 +293,10 @@ public class GaleriLayout extends javax.swing.JFrame {
     private javax.swing.JButton eastButton;
     private javax.swing.JButton empatButton;
     private javax.swing.JButton enamButton;
+    private javax.swing.Box.Filler filler1;
+    private javax.swing.Box.Filler filler5;
+    private javax.swing.Box.Filler filler6;
+    private javax.swing.Box.Filler filler7;
     private javax.swing.JPanel flowPanel;
     private javax.swing.JPanel gabunganPanel;
     private javax.swing.JPanel gridBagPanel;

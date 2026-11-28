@@ -120,7 +120,6 @@
           </Constraints>
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignFlowLayout">
-            <Property name="alignment" type="int" value="0"/>
             <Property name="horizontalGap" type="int" value="8"/>
             <Property name="verticalGap" type="int" value="8"/>
           </Layout>
@@ -179,7 +178,7 @@
           </Constraints>
 
           <Layout class="org.netbeans.modules.form.compat2.layouts.DesignGridLayout">
-            <Property name="columns" type="int" value="3"/>
+            <Property name="columns" type="int" value="2"/>
             <Property name="horizontalGap" type="int" value="8"/>
             <Property name="rows" type="int" value="0"/>
             <Property name="verticalGap" type="int" value="8"/>
@@ -260,11 +259,25 @@
                 </Property>
               </Properties>
             </Component>
+            <Component class="javax.swing.Box$Filler" name="filler1">
+              <Properties>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[0, 27]"/>
+                </Property>
+              </Properties>
+            </Component>
             <Component class="javax.swing.JButton" name="dtMahasiswaTombol">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Data Mahasiswa"/>
                 <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[32767, 27]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.Box$Filler" name="filler5">
+              <Properties>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[0, 27]"/>
                 </Property>
               </Properties>
             </Component>
@@ -276,11 +289,25 @@
                 </Property>
               </Properties>
             </Component>
+            <Component class="javax.swing.Box$Filler" name="filler6">
+              <Properties>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[0, 27]"/>
+                </Property>
+              </Properties>
+            </Component>
             <Component class="javax.swing.JButton" name="laporanTombol">
               <Properties>
                 <Property name="text" type="java.lang.String" value="Laporan"/>
                 <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[32767, 27]"/>
+                </Property>
+              </Properties>
+            </Component>
+            <Component class="javax.swing.Box$Filler" name="filler7">
+              <Properties>
+                <Property name="maximumSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
+                  <Dimension value="[0, 27]"/>
                 </Property>
               </Properties>
             </Component>

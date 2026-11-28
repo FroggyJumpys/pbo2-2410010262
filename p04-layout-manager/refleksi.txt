@@ -1,5 +1,5 @@
-1. Sebaiknya hindari Null Layout dan Absolute Layout karena keduanya menggunakan posisi piksel yang tetap. Akibatnya, tampilan UI tidak dapat menyesuaikan ukuran window dan komponennya berisiko terpotong.
-2. Pada FlowLayout, ketika window diperkecil, susunan elemennya yang berubah (elemen turun ke baris berikutnya). Sedangkan pada GridLayout, ketika window diperkecil, ukuran setiap elemennya yang ikut mengecil.
-3. Tujuannya agar form tetap rapi meskipun window dilebarkan. Pengaturan ini umumnya diterapkan pada kolom isian.
-4. Tujuannya agar baris-baris form tetap berada di bagian atas ketika window dipertinggi.
-5. Prinsip desain adalah keselarasan dan urutan yang wajar. Keselarasan dari atas sampai Bawah yang mudah dibaca dan juga urutan ui yang wajar dan umum.
+1. Menurut saya, Null Layout dan Absolute Layout sebaiknya dihindari karena posisi komponennya ditentukan dalam piksel dan tidak ikut menyesuaikan saat ukuran jendela berubah. Akibatnya, beberapa komponen bisa terpotong saat jendela diperkecil.
+2. Kalau jendela dipersempit, komponen di FlowLayout yang sudah tidak muat akan pindah ke baris berikutnya. Di GridLayout, susunannya tetap sama, tetapi ukuran tiap komponen ikut mengecil.
+3. Pengaturan ini biasanya dipakai pada kolom isian supaya kolomnya bisa ikut melebar dan form tetap rapi saat jendela diperlebar.
+4. Pengaturan ini membuat baris-baris form tetap berada di bagian atas meskipun jendelanya dibuat lebih tinggi.
+5. Menurut saya, form lebih mudah dibaca kalau label dan kolom isiannya sejajar. Urutannya juga perlu masuk akal supaya pengguna bisa mengisi form dari atas ke bawah tanpa bingung.
