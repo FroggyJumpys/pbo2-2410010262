@@ -1,0 +1,34 @@
+package id.ac.uniska.pbo2.siperpus.view;
+
+/** Jendela utama aplikasi data buku yang berisi PanelBuku. */
+public class JendelaBuku extends javax.swing.JFrame {
+
+    /** Membuat jendela baru dengan judul tertentu. */
+    public JendelaBuku(String judul) {
+        initComponents();
+        setTitle(judul);
+        setSize(900, 520);
+        setLocationRelativeTo(null);
+    }
+
+    /** Panel buku di dalam jendela, dipakai BukuController untuk memasang listener. */
+    public PanelBuku getBukuPanel() {
+        return bukuPanel;
+    }
+
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        bukuPanel = new id.ac.uniska.pbo2.siperpus.view.PanelBuku();
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        getContentPane().add(bukuPanel, java.awt.BorderLayout.CENTER);
+
+        pack();
+    }// </editor-fold>//GEN-END:initComponents
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private id.ac.uniska.pbo2.siperpus.view.PanelBuku bukuPanel;
+    // End of variables declaration//GEN-END:variables
+}
